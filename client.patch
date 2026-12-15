@@ -1,0 +1,173 @@
+--- net/minecraft/client/options/GameOptions.java
++++ net/minecraft/client/options/GameOptions.java
+@@ -145,16 +145,16 @@
+ 	}
+ 
+ 	public boolean getBoolean(GameOptions.Option var1) {
+-		switch(null.f_94081458[var1.ordinal()]) {
+-		case 1:
++		switch(var1) {
++		case INVERT_MOUSE:
+ 			return this.invertMouseY;
+-		case 2:
++		case VIEW_BOBBING:
+ 			return this.viewBobbing;
+-		case 3:
++		case ANAGLYPH:
+ 			return this.anaglyph;
+-		case 4:
++		case ADVANCED_OPENGL:
+ 			return this.advancedOpengl;
+-		case 5:
++		case AMBIENT_OCCLUSION:
+ 			return this.ambientOcclusion;
+ 		default:
+ 			return false;
+--- net/minecraft/world/storage/RegionWorldStorageSource.java
++++ net/minecraft/world/storage/RegionWorldStorageSource.java
+@@ -182,7 +182,7 @@
+ 
+ 	}
+ 
+-	static class AlphaChunkDirectoryFilter implements FileFilter {
++	public static class AlphaChunkDirectoryFilter implements FileFilter {
+ 		public static final Pattern PATTERN = Pattern.compile("[0-9a-z]|([0-9a-z][0-9a-z])");
+ 
+ 		private AlphaChunkDirectoryFilter() {
+@@ -202,7 +202,7 @@
+ 		}
+ 	}
+ 
+-	static class AlphaChunkFilenameFilter implements FilenameFilter {
++	public static class AlphaChunkFilenameFilter implements FilenameFilter {
+ 		public static final Pattern PATTERN = Pattern.compile("c\\.(-?[0-9a-z]+)\\.(-?[0-9a-z]+)\\.dat");
+ 
+ 		private AlphaChunkFilenameFilter() {
+--- net/minecraft/world/chunk/storage/AlphaChunkFile.java
++++ net/minecraft/world/chunk/storage/AlphaChunkFile.java
+@@ -4,6 +4,7 @@
+ import java.util.regex.Matcher;
+ import net.minecraft.world.storage.RegionWorldStorageSource;
+ 
++public 
+ class AlphaChunkFile implements Comparable {
+ 	private final File file;
+ 	private final int chunkX;
+--- net/minecraft/isom/IsomPreviewCanvas.java
++++ net/minecraft/isom/IsomPreviewCanvas.java
+@@ -48,12 +48,12 @@
+ 	public File getWorkingDirectory(String var1) {
+ 		String var2 = System.getProperty("user.home", ".");
+ 		File var3;
+-		switch(null.f_36743486[getOs().ordinal()]) {
+-		case 1:
+-		case 2:
++		switch(getOs()) {
++		case LINUX:
++		case SOLARIS:
+ 			var3 = new File(var2, '.' + var1 + '/');
+ 			break;
+-		case 3:
++		case WINDOWS:
+ 			String var4 = System.getenv("APPDATA");
+ 			if(var4 != null) {
+ 				var3 = new File(var4, "." + var1 + '/');
+@@ -61,7 +61,7 @@
+ 				var3 = new File(var2, '.' + var1 + '/');
+ 			}
+ 			break;
+-		case 4:
++		case MACOS:
+ 			var3 = new File(var2, "Library/Application Support/" + var1);
+ 			break;
+ 		default:
+--- net/minecraft/client/Minecraft.java
++++ net/minecraft/client/Minecraft.java
+@@ -157,7 +157,7 @@
+ 		this.fullscreen = var6;
+ 		this.applet = var3;
+ 		Thread var10001 = new Thread("Timer hack thread") {
+-			public {
++			{
+ 				this.setDaemon(true);
+ 				this.start();
+ 			}
+@@ -365,12 +365,12 @@
+ 	public static File getWorkingDirectory(String var0) {
+ 		String var1 = System.getProperty("user.home", ".");
+ 		File var2;
+-		switch(null.f_42587729[getOs().ordinal()]) {
+-		case 1:
+-		case 2:
++		switch(getOs()) {
++		case LINUX:
++		case SOLARIS:
+ 			var2 = new File(var1, '.' + var0 + '/');
+ 			break;
+-		case 3:
++		case WINDOWS:
+ 			String var3 = System.getenv("APPDATA");
+ 			if(var3 != null) {
+ 				var2 = new File(var3, "." + var0 + '/');
+@@ -378,7 +378,7 @@
+ 				var2 = new File(var1, '.' + var0 + '/');
+ 			}
+ 			break;
+-		case 4:
++		case MACOS:
+ 			var2 = new File(var1, "Library/Application Support/" + var0);
+ 			break;
+ 		default:
+--- net/minecraft/stat/achievement/AchievementStat.java
++++ net/minecraft/stat/achievement/AchievementStat.java
+@@ -80,12 +80,4 @@
+ 	public boolean isChallenge() {
+ 		return this.challenge;
+ 	}
+-
+-	public Stat register() {
+-		return this.register();
+-	}
+-
+-	public Stat setLocal() {
+-		return this.setLocal();
+-	}
+ }
+--- net/minecraft/client/MinecraftApplet.java
++++ net/minecraft/client/MinecraftApplet.java
+@@ -22,7 +22,7 @@
+ 				super.removeNotify();
+ 			}
+ 		};
+-		final boolean var1 = false;
++		boolean var1 = false;
+ 		if(this.getParameter("fullscreen") != null) {
+ 			var1 = this.getParameter("fullscreen").equalsIgnoreCase("true");
+ 		}
+--- net/minecraft/inventory/menu/PlayerMenu.java
++++ net/minecraft/inventory/menu/PlayerMenu.java
+@@ -28,7 +28,7 @@
+ 		this.active = var2;
+ 		this.addSlot(new CraftingResultSlot(var1.player, this.craftingInventory, this.resultInventory, 0, 144, 36));
+ 
+-		final int var3;
++		int var3;
+ 		int var4;
+ 		for(var3 = 0; var3 < 2; ++var3) {
+ 			for(var4 = 0; var4 < 2; ++var4) {
+@@ -37,13 +37,14 @@
+ 		}
+ 
+ 		for(var3 = 0; var3 < 4; ++var3) {
++            final int var = var3;
+ 			this.addSlot(new InventorySlot(var1, var1.getSize() - 1 - var3, 8, 8 + var3 * 18) {
+ 				public int getMaxStackSize() {
+ 					return 1;
+ 				}
+ 
+ 				public boolean isItemAllowed(ItemStack var1) {
+-					return var1.getItem() instanceof ArmorItem ? ((ArmorItem)var1.getItem()).slot == var3 : (var1.getItem().id == Block.PUMPKIN.id ? var3 == 0 : false);
++					return var1.getItem() instanceof ArmorItem ? ((ArmorItem)var1.getItem()).slot == var : (var1.getItem().id == Block.PUMPKIN.id ? var == 0 : false);
+ 				}
+ 			});
+ 		}

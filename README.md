@@ -4,10 +4,11 @@ My attempt to set up Minecraft Beta 1.7.3 jar modding with
 decent mappings. Has not really been tested.
 
 
-- create a regular RetroMCP-Java project with version b1.7.3
+- create a regular [RetroMCP-Java](https://github.com/MCPHackers/RetroMCP-Java)
+  v1.2 project using Minecraft version b1.7.3
 - copy `client.patch`, `exceptions.exc`, and `mappings.tiny`
   into `conf/` (replace existing)
-- decompile!
+- decompile! now it's Yourcraft!
 
 
 My idea to use Feather came from the [Authentic Adventure](https://github.com/BlueStaggo/AuthenticAdventure/)

@@ -162,16 +162,16 @@ c	net/minecraft/client/Minecraft	net/minecraft/client/Minecraft		net/minecraft/c
 	m	(ZI)V	m_31184535	a		respawnPlayer
 		p	1				worldSpawn
 		p	2				dimension
-c	net/minecraft/unmapped/C_32171470	kg		net/minecraft/client/Minecraft$32171470
+c	net/minecraft/unmapped/C_32171470	kg		net/minecraft/client/Minecraft$1
 	f	Lnet/minecraft/client/Minecraft;	f_05607121	a		f_05607121
 	m	()V	run			run
-c	net/minecraft/unmapped/C_35989700	kj		net/minecraft/client/Minecraft$35989700
+c	net/minecraft/unmapped/C_35989700	kj		net/minecraft/client/Minecraft$5
 	f	Lnet/minecraft/client/Minecraft;	f_21856592	a		f_21856592
 	f	Ljava/lang/Thread;	f_20288307	b		f_20288307
 	m	(Ljava/awt/event/WindowEvent;)V	windowClosing			windowClosing
-c	net/minecraft/unmapped/C_40594244	kq		net/minecraft/client/Minecraft$40594244
+c	net/minecraft/unmapped/C_40594244	kq		net/minecraft/client/Minecraft$4
 	f	Ljava/awt/Frame;	f_74816953	a		f_74816953
-c	net/minecraft/unmapped/C_47397631	kn		net/minecraft/client/Minecraft$47397631
+c	net/minecraft/unmapped/C_47397631	kn		net/minecraft/client/Minecraft$6
 	f	[I	f_42587729	a		f_42587729
 c	net/minecraft/unmapped/C_09602128	pd		net/minecraft/client/Minecraft$OS
 	f	Lnet/minecraft/unmapped/C_09602128;	f_43365122	a		LINUX
@@ -182,9 +182,9 @@ c	net/minecraft/unmapped/C_09602128	pd		net/minecraft/client/Minecraft$OS
 	f	[Lnet/minecraft/unmapped/C_09602128;	f_61760380	f		f_61760380
 	m	()[Lnet/minecraft/unmapped/C_09602128;	values			values
 	m	(Ljava/lang/String;)Lnet/minecraft/unmapped/C_09602128;	valueOf			valueOf
-c	net/minecraft/unmapped/C_59268710	kh		net/minecraft/client/Minecraft$59268710
+c	net/minecraft/unmapped/C_59268710	kh		net/minecraft/client/Minecraft$2
 	f	Lnet/minecraft/client/Minecraft;	f_98000419	a		f_98000419
-c	net/minecraft/unmapped/C_04691774	kp		net/minecraft/client/Minecraft$04691774
+c	net/minecraft/unmapped/C_04691774	kp		net/minecraft/client/Minecraft$3
 	f	Lnet/minecraft/client/Minecraft;	f_57210435	a		f_57210435
 	m	()V	run			run
 c	net/minecraft/client/MinecraftApplet	net/minecraft/client/MinecraftApplet		net/minecraft/client/MinecraftApplet
@@ -198,9 +198,9 @@ c	net/minecraft/client/MinecraftApplet	net/minecraft/client/MinecraftApplet		net
 	m	()V	destroy			destroy
 	m	()V	m_91050225	b		stopThread
 	m	()V	m_11396104	c		clearMemory
-c	net/minecraft/unmapped/C_71402804	q		net/minecraft/client/MinecraftApplet$71402804
+c	net/minecraft/unmapped/C_71402804	q		net/minecraft/client/MinecraftApplet$2
 	f	Lnet/minecraft/client/MinecraftApplet;	f_68983579	a		f_68983579
-c	net/minecraft/unmapped/C_72207753	r		net/minecraft/client/MinecraftApplet$72207753
+c	net/minecraft/unmapped/C_72207753	r		net/minecraft/client/MinecraftApplet$1
 	f	Lnet/minecraft/client/MinecraftApplet;	f_75896559	a		f_75896559
 	m	()V	addNotify			addNotify
 	m	()V	removeNotify			removeNotify
@@ -1020,9 +1020,9 @@ c	net/minecraft/unmapped/C_05049903	bd		net/minecraft/isom/IsomPreviewCanvas
 	m	(Ljava/awt/event/KeyEvent;)V	keyReleased			keyReleased
 	m	(Ljava/awt/event/KeyEvent;)V	keyTyped			keyTyped
 	m	(Lnet/minecraft/unmapped/C_05049903;)Z	m_22540322	a		m_22540322
-c	net/minecraft/unmapped/C_34055559	tu		net/minecraft/isom/IsomPreviewCanvas$34055559
+c	net/minecraft/unmapped/C_34055559	tu		net/minecraft/isom/IsomPreviewCanvas$2
 	f	[I	f_36743486	a		f_36743486
-c	net/minecraft/unmapped/C_35616119	tx		net/minecraft/isom/IsomPreviewCanvas$35616119
+c	net/minecraft/unmapped/C_35616119	tx		net/minecraft/isom/IsomPreviewCanvas$1
 	f	Lnet/minecraft/unmapped/C_05049903;	f_14720528	a		f_14720528
 	m	()V	run			run
 c	net/minecraft/unmapped/C_86816983	jn		net/minecraft/isom/IsomPreviewCanvas$OS
@@ -1131,7 +1131,7 @@ c	net/minecraft/unmapped/C_09553359	aa	o	net/minecraft/inventory/menu/PlayerMenu
 	m	(Lnet/minecraft/unmapped/C_87542771;Z)V	<init>			<init>
 		p	1				inventory
 		p	2				active
-c	net/minecraft/unmapped/C_82076943	pv	js	net/minecraft/inventory/menu/PlayerMenu$82076943
+c	net/minecraft/unmapped/C_82076943	pv	js	net/minecraft/inventory/menu/PlayerMenu$1
 	f	I	f_79668884	d	d	parentCurrentInt
 	f	Lnet/minecraft/unmapped/C_09553359;	f_63644183	e	e	parent
 c	net/minecraft/unmapped/C_10243778	ez		net/minecraft/client/render/model/entity/BoatModel
@@ -3432,16 +3432,16 @@ c	net/minecraft/unmapped/C_39588828	pf	jl	net/minecraft/network/Connection
 	m	(Lnet/minecraft/unmapped/C_39588828;)Z	m_84265978	f	f	m_84265978
 	m	(Lnet/minecraft/unmapped/C_39588828;)Ljava/lang/Thread;	m_65068072	g	g	m_65068072
 	m	(Lnet/minecraft/unmapped/C_39588828;)Ljava/lang/Thread;	m_27421435	h	h	m_27421435
-c	net/minecraft/unmapped/C_42766668	xg	ow	net/minecraft/network/Connection$42766668
+c	net/minecraft/unmapped/C_42766668	xg	ow	net/minecraft/network/Connection$3
 	f	Lnet/minecraft/unmapped/C_39588828;	f_50445497	a	a	f_50445497
 	m	()V	run			run
-c	net/minecraft/unmapped/C_52522387	xh	ox	net/minecraft/network/Connection$52522387
+c	net/minecraft/unmapped/C_52522387	xh	ox	net/minecraft/network/Connection$4
 	f	Lnet/minecraft/unmapped/C_39588828;	f_05565496	a	a	f_05565496
 	m	()V	run			run
-c	net/minecraft/unmapped/C_62556030	xl	oz	net/minecraft/network/Connection$62556030
+c	net/minecraft/unmapped/C_62556030	xl	oz	net/minecraft/network/Connection$2
 	f	Lnet/minecraft/unmapped/C_39588828;	f_07639014	a	a	f_07639014
 	m	()V	run			run
-c	net/minecraft/unmapped/C_99036743	xj	oy	net/minecraft/network/Connection$99036743
+c	net/minecraft/unmapped/C_99036743	xj	oy	net/minecraft/network/Connection$1
 	f	Lnet/minecraft/unmapped/C_39588828;	f_60832637	a	a	f_60832637
 	m	()V	run			run
 c	net/minecraft/unmapped/C_40735137	ow	jh	net/minecraft/block/entity/BlockEntity
@@ -3940,7 +3940,7 @@ c	net/minecraft/unmapped/C_43496149	vx		net/minecraft/client/gui/screen/menu/mul
 	m	(Lnet/minecraft/unmapped/C_43496149;)Z	m_64422629	a		m_64422629
 	m	(Lnet/minecraft/unmapped/C_43496149;Lnet/minecraft/unmapped/C_88014908;)Lnet/minecraft/unmapped/C_88014908;	m_48258290	a		m_48258290
 	m	(Lnet/minecraft/unmapped/C_43496149;)Lnet/minecraft/unmapped/C_88014908;	m_92869440	b		m_92869440
-c	net/minecraft/unmapped/C_04471202	wz		net/minecraft/client/gui/screen/menu/multiplayer/ConnectScreen$04471202
+c	net/minecraft/unmapped/C_04471202	wz		net/minecraft/client/gui/screen/menu/multiplayer/ConnectScreen$1
 	f	Lnet/minecraft/client/Minecraft;	f_26747153	a		f_26747153
 	f	Ljava/lang/String;	f_86280704	b		f_86280704
 	f	I	f_76917871	c		f_76917871
@@ -5271,7 +5271,7 @@ c	net/minecraft/unmapped/C_63022874	ek		net/minecraft/client/render/texture/Http
 	m	(Ljava/lang/String;Lnet/minecraft/unmapped/C_90849090;)V	<init>			<init>
 		p	1				url
 		p	2				processor
-c	net/minecraft/unmapped/C_34366662	tj		net/minecraft/client/render/texture/HttpTexture$34366662
+c	net/minecraft/unmapped/C_34366662	tj		net/minecraft/client/render/texture/HttpTexture$1
 	f	Ljava/lang/String;	f_17044395	a		f_17044395
 	f	Lnet/minecraft/unmapped/C_90849090;	f_54623519	b		f_54623519
 	f	Lnet/minecraft/unmapped/C_63022874;	f_67917914	c		f_67917914
@@ -6309,7 +6309,7 @@ c	net/minecraft/unmapped/C_70737137	hk	ey	net/minecraft/crafting/CraftingManager
 	m	(Lnet/minecraft/unmapped/C_11727459;)Lnet/minecraft/unmapped/C_88708284;	m_28042030	a	a	getResult
 		p	1				inventory
 	m	()Ljava/util/List;	m_34508213	b	b	getRecipes
-c	net/minecraft/unmapped/C_57536588	ky	gx	net/minecraft/crafting/CraftingManager$57536588
+c	net/minecraft/unmapped/C_57536588	ky	gx	net/minecraft/crafting/CraftingManager$1
 	f	Lnet/minecraft/unmapped/C_70737137;	f_17833278	a	a	f_17833278
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare			compare
 	m	(Lnet/minecraft/unmapped/C_30892219;Lnet/minecraft/unmapped/C_30892219;)I	compare	a	a	compare
@@ -6867,7 +6867,7 @@ c	net/minecraft/unmapped/C_76792751	kv		net/minecraft/client/options/GameOptions
 	m	(Ljava/lang/String;)F	m_10148674	a		parseFloat
 		p	1				s
 	m	()V	m_18664673	b		save
-c	net/minecraft/unmapped/C_67871314	fq		net/minecraft/client/options/GameOptions$67871314
+c	net/minecraft/unmapped/C_67871314	fq		net/minecraft/client/options/GameOptions$1
 	f	[I	f_94081458	a		f_94081458
 c	net/minecraft/unmapped/C_92207510	ht		net/minecraft/client/options/GameOptions$Option
 	f	Lnet/minecraft/unmapped/C_92207510;	f_27119475	a		MUSIC
@@ -7538,8 +7538,8 @@ c	net/minecraft/unmapped/C_81592558	uu	na	net/minecraft/block/Block
 		p	1				metadata
 	m	()I	m_11009977	i	f	getPistonMoveBehavior
 		c	Returns how this block interacts with pistons. The following values are accepted:\n<br>- 0: this block can be pushed and pulled by pistons.\n<br>- 1: this block is broken when pushed.\n<br>- 2: this block cannot be pushed or pulled by pistons.
-c	net/minecraft/unmapped/C_48198598	aj	x	net/minecraft/block/Block$48198598
-c	net/minecraft/unmapped/C_96978149	al	aa	net/minecraft/block/Block$96978149
+c	net/minecraft/unmapped/C_48198598	aj	x	net/minecraft/block/Block$2
+c	net/minecraft/unmapped/C_96978149	al	aa	net/minecraft/block/Block$1
 c	net/minecraft/unmapped/C_01306377	ct	bu	net/minecraft/block/Block$Sounds
 	f	Ljava/lang/String;	f_67107618	a	a	key
 	f	F	f_92107547	b	b	volume
@@ -10382,9 +10382,9 @@ c	net/minecraft/unmapped/C_62649600	vr	ns	net/minecraft/stat/Stat
 	m	()Ljava/lang/String;	toString			toString
 	m	()Ljava/text/NumberFormat;	m_04152878	i		m_04152878
 	m	()Ljava/text/DecimalFormat;	m_71029290	j		m_71029290
-c	net/minecraft/unmapped/C_04534631	bo	av	net/minecraft/stat/Stat$04534631
-c	net/minecraft/unmapped/C_57916369	bq	ax	net/minecraft/stat/Stat$57916369
-c	net/minecraft/unmapped/C_67983403	bn	at	net/minecraft/stat/Stat$67983403
+c	net/minecraft/unmapped/C_04534631	bo	av	net/minecraft/stat/Stat$2
+c	net/minecraft/unmapped/C_57916369	bq	ax	net/minecraft/stat/Stat$1
+c	net/minecraft/unmapped/C_67983403	bn	at	net/minecraft/stat/Stat$3
 c	net/minecraft/unmapped/C_68844438	qk	jy	net/minecraft/item/CookieItem
 	m	(IIZI)V	<init>			<init>
 		p	1				id
@@ -10863,10 +10863,10 @@ c	net/minecraft/unmapped/C_54980321	cj		net/minecraft/stat/StatsSyncer
 	m	(Lnet/minecraft/unmapped/C_54980321;)Ljava/io/File;	m_94638805	e		m_94638805
 	m	(Lnet/minecraft/unmapped/C_54980321;)Ljava/io/File;	m_01724761	f		m_01724761
 	m	(Lnet/minecraft/unmapped/C_54980321;)Ljava/io/File;	m_79822285	g		m_79822285
-c	net/minecraft/unmapped/C_55909615	vk		net/minecraft/stat/StatsSyncer$55909615
+c	net/minecraft/unmapped/C_55909615	vk		net/minecraft/stat/StatsSyncer$1
 	f	Lnet/minecraft/unmapped/C_54980321;	f_62157457	a		f_62157457
 	m	()V	run			run
-c	net/minecraft/unmapped/C_93080346	vj		net/minecraft/stat/StatsSyncer$93080346
+c	net/minecraft/unmapped/C_93080346	vj		net/minecraft/stat/StatsSyncer$2
 	f	Ljava/util/Map;	f_01650388	a		f_01650388
 	f	Lnet/minecraft/unmapped/C_54980321;	f_34944283	b		f_34944283
 	m	()V	run			run
@@ -10987,14 +10987,14 @@ c	net/minecraft/unmapped/C_12979938	su		net/minecraft/client/gui/screen/menu/Sta
 	f	Lnet/minecraft/unmapped/C_66796240;	f_53137500	a		f_53137500
 c	net/minecraft/unmapped/C_38633026	ga		net/minecraft/client/gui/screen/menu/StatsScreen$StatsListWidget
 	f	Lnet/minecraft/unmapped/C_66796240;	f_21294802	a		f_21294802
-c	net/minecraft/unmapped/C_86464455	pr		net/minecraft/client/gui/screen/menu/StatsScreen$StatsListWidget$86464455
+c	net/minecraft/unmapped/C_86464455	pr		net/minecraft/client/gui/screen/menu/StatsScreen$StatsListWidget$1
 	f	Lnet/minecraft/unmapped/C_66796240;	f_00974238	a		f_00974238
 	f	Lnet/minecraft/unmapped/C_38633026;	f_84099826	b		f_84099826
 	m	(Lnet/minecraft/unmapped/C_89105241;Lnet/minecraft/unmapped/C_89105241;)I	compare	a		compare
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare			compare
 c	net/minecraft/unmapped/C_53134182	ci		net/minecraft/client/gui/screen/menu/StatsScreen$ItemStatsListWidget
 	f	Lnet/minecraft/unmapped/C_66796240;	f_51360214	a		f_51360214
-c	net/minecraft/unmapped/C_94908875	gf		net/minecraft/client/gui/screen/menu/StatsScreen$ItemStatsListWidget$94908875
+c	net/minecraft/unmapped/C_94908875	gf		net/minecraft/client/gui/screen/menu/StatsScreen$ItemStatsListWidget$1
 	f	Lnet/minecraft/unmapped/C_66796240;	f_24212476	a		f_24212476
 	f	Lnet/minecraft/unmapped/C_53134182;	f_70380940	b		f_70380940
 	m	(Lnet/minecraft/unmapped/C_89105241;Lnet/minecraft/unmapped/C_89105241;)I	compare	a		compare

@@ -1,0 +1,19 @@
+# RetroMCP with Feather
+
+My attempt to set up Minecraft Beta 1.7.3 jar modding with
+decent mappings. Has not really been tested.
+
+
+- create a regular RetroMCP-Java project with version b1.7.3
+- copy `client.patch`, `exceptions.exc`, and `mappings.tiny`
+  into `conf/` (replace existing)
+- decompile!
+
+
+My idea to use Feather came from the [Authentic Adventure](https://github.com/BlueStaggo/AuthenticAdventure/)
+mod for 1.2.5. `exceptions.exc` contains all of those exceptions,
+including probably many that are unused here.
+
+[Feather](https://github.com/OrnitheMC/feather) mappings used
+under the [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+license.

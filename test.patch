@@ -1,0 +1,310 @@
+--- /dev/null
++++ net/minecraft/world/gen/feature/TallBirchTreeFeature.java
+@@ -1,0 +1,75 @@
++package net.minecraft.world.gen.feature;
++
++import java.util.Random;
++import net.minecraft.block.Block;
++import net.minecraft.world.World;
++
++public class TallBirchTreeFeature extends Feature {
++	@Override
++	public boolean place(World world, Random random, int x, int y, int z) {
++		int height = random.nextInt(5) + 8;
++		if(y < 1 || y + height + 1 > 128) return false;
++		// check clearance around tree
++		for(int yi = y; yi <= y + 1 + height; ++yi) {
++			byte radius = 0;
++
++			if(yi == y + height / 2) radius = 1;
++
++			if(yi >= y + height - 1) radius = 2;
++
++			for(int xi = x - radius; xi <= x + radius; ++xi) {
++				for(int zi = z - radius; zi <= z + radius; ++zi) {
++					if(yi < 0 || yi > 128) return false;
++
++					int id = world.getBlock(xi, yi, zi);
++					if(id != 0 && id != Block.LEAVES.id) return false;
++				}
++			}
++		}
++
++		// check for valid ground
++		int ground = world.getBlock(x, y - 1, z);
++		if(ground != Block.GRASS.id && ground != Block.DIRT.id) return false;
++		world.setBlock(x, y - 1, z, Block.DIRT.id);
++
++		// canopy
++		int yi = y + height / 2;
++		for(int zi = z - 1; zi <= z + 1; ++zi) {
++			if(!Block.IS_SOLID_RENDER[world.getBlock(x, yi, zi)]) {
++				world.setBlockWithMetadataQuietly(x, yi, zi, Block.LEAVES.id, 2);
++			}
++		}
++		for(int xi = x - 1; xi <= x + 1; ++xi) {
++			if(!Block.IS_SOLID_RENDER[world.getBlock(xi, yi, z)]) {
++				world.setBlockWithMetadataQuietly(xi, yi, z, Block.LEAVES.id, 2);
++			}
++		}
++
++		for(yi = y - 3 + height; yi <= y + height; ++yi) {
++			int var10 = yi - (y + height);
++			int var11 = 1 - var10 / 2;
++
++			for(int xi = x - var11; xi <= x + var11; ++xi) {
++				int var13 = xi - x;
++
++				for(int zi = z - var11; zi <= z + var11; ++zi) {
++					int var15 = zi - z;
++					if((Math.abs(var13) != var11 || Math.abs(var15) != var11 || random.nextInt(2) != 0 && var10 != 0) && !Block.IS_SOLID_RENDER[world.getBlock(xi, yi, zi)]) {
++						world.setBlockWithMetadataQuietly(xi, yi, zi, Block.LEAVES.id, 2);
++					}
++				}
++			}
++		}
++
++
++		// trunk
++		for(int i = 0; i < height; ++i) {
++			int id = world.getBlock(x, y + i, z);
++			if(id == 0 || id == Block.LEAVES.id) {
++				world.setBlockWithMetadataQuietly(x, y + i, z, Block.LOG.id, 2);
++			}
++		}
++
++		return true;
++	}
++}
+--- /dev/null
++++ net/minecraft/world/gen/feature/TallOakTreeFeature.java
+@@ -1,0 +1,63 @@
++package net.minecraft.world.gen.feature;
++
++import java.util.Random;
++import net.minecraft.block.Block;
++import net.minecraft.world.World;
++
++public class TallOakTreeFeature extends Feature {
++	@Override
++	public boolean place(World world, Random random, int x, int y, int z) {
++		int height = random.nextInt(5) + 7;
++		if(y < 1 || y + height + 1 > 128) return false;
++		// check clearance around tree
++		for(int yi = y; yi <= y + 1 + height; ++yi) {
++			byte radius = 0;
++
++			if(yi == y + height / 2) radius = 1;
++
++			if(yi >= y + height - 1) radius = 2;
++
++			for(int xi = x - radius; xi <= x + radius; ++xi) {
++				for(int zi = z - radius; zi <= z + radius; ++zi) {
++					if(yi < 0 || yi > 128) return false;
++
++					int id = world.getBlock(xi, yi, zi);
++					if(id != 0 && id != Block.LEAVES.id) return false;
++				}
++			}
++		}
++
++		// check for valid ground
++		int ground = world.getBlock(x, y - 1, z);
++		if(ground != Block.GRASS.id && ground != Block.DIRT.id) return false;
++		world.setBlock(x, y - 1, z, Block.DIRT.id);
++
++		// canopy
++		for(int yi = y - 3 + height; yi <= y + height; ++yi) {
++			int var10 = yi - (y + height);
++			int var11 = 1 - var10 / 2;
++
++			for(int xi = x - var11; xi <= x + var11; ++xi) {
++				int var13 = xi - x;
++
++				for(int zi = z - var11; zi <= z + var11; ++zi) {
++					int var15 = zi - z;
++					if((Math.abs(var13) != var11 || Math.abs(var15) != var11 || random.nextInt(2) != 0 && var10 != 0) && !Block.IS_SOLID_RENDER[world.getBlock(xi, yi, zi)]) {
++						world.setBlockWithMetadataQuietly(xi, yi, zi, Block.LEAVES.id, 0);
++					}
++				}
++			}
++		}
++
++
++		// trunk
++		for(int i = 0; i < height; ++i) {
++			int id = world.getBlock(x, y + i, z);
++			if(id == 0 || id == Block.LEAVES.id) {
++				world.setBlockWithMetadataQuietly(x, y + i, z, Block.LOG.id, 0);
++			}
++		}
++
++		return true;
++	}
++}
+--- /dev/null
++++ net/minecraft/world/biome/TallForestBiome.java
+@@ -1,0 +1,18 @@
++package net.minecraft.world.biome;
++
++import java.util.Random;
++import net.minecraft.entity.mob.animal.WolfEntity;
++import net.minecraft.world.gen.feature.TallBirchTreeFeature;
++import net.minecraft.world.gen.feature.Feature;
++import net.minecraft.world.gen.feature.TallBigOakTreeFeature;
++import net.minecraft.world.gen.feature.TallOakTreeFeature;
++
++public class TallForestBiome extends Biome {
++	public TallForestBiome() {
++		this.passiveEntries.add(new Biome.SpawnEntry(WolfEntity.class, 2));
++	}
++
++	public Feature pickTree(Random var1) {
++		return (Feature)(var1.nextInt(5) == 0 ? new TallBirchTreeFeature() : (var1.nextInt(3) == 0 ? new TallBigOakTreeFeature() : new TallOakTreeFeature()));
++	}
++}
+--- net/minecraft/world/biome/Biome.java
++++ net/minecraft/world/biome/Biome.java
+@@ -34,6 +34,7 @@
+ 	public static final Biome TUNDRA = (new Biome()).setBaseColor(5762041).setName("Tundra").setSnowy().setMutatedColor(12899129);
+ 	public static final Biome HELL = (new HellBiome()).setBaseColor(16711680).setName("Hell").disableRain();
+ 	public static final Biome SKY = (new SkyBiome()).setBaseColor(8421631).setName("Sky").disableRain();
++	public static final Biome TALL_FOREST = (new TallForestBiome()).setBaseColor(353825).setName("Tall Forest");
+ 	public String name;
+ 	public int baseColor;
+ 	public byte surfaceBlock = (byte)Block.GRASS.id;
+@@ -105,9 +106,29 @@
+ 		return BIOME_MAP[var4 + var5 * 64];
+ 	}
+ 
+-	public static Biome computeBiome(float var0, float var1) {
+-		var1 *= var0;
+-		return var0 < 0.1F ? TUNDRA : (var1 < 0.2F ? (var0 < 0.5F ? TUNDRA : (var0 < 0.95F ? SAVANNA : DESERT)) : (var1 > 0.5F && var0 < 0.7F ? SWAMPLAND : (var0 < 0.5F ? TAIGA : (var0 < 0.97F ? (var1 < 0.35F ? SHRUBLAND : FOREST) : (var1 < 0.45F ? PLAINS : (var1 < 0.9F ? SEASONAL_FOREST : RAINFOREST))))));
++	public static Biome computeBiome(float temp, float humid) {
++		humid *= temp;
++		if (temp < 0.1F) {
++			return TUNDRA;
++		} else if (humid < 0.2F) {
++			if (temp < 0.5F) {
++				return TUNDRA;
++			} else {
++				return temp < 0.95F ? SAVANNA : DESERT;
++			}
++		} else if (humid > 0.5F && temp < 0.7F) {
++			return SWAMPLAND;
++		} else if (temp < 0.5F) {
++			return TAIGA;
++		} else if (temp < 0.97F) {
++			if(humid < 0.35F) return SHRUBLAND;
++			if(humid < 0.40F) return TALL_FOREST;
++			return FOREST;
++		} else if (humid < 0.45F) {
++			return PLAINS;
++		} else {
++			return humid < 0.9F ? SEASONAL_FOREST : RAINFOREST;
++		}
+ 	}
+ 
+ 	public int getSkyColor(float var1) {
+--- net/minecraft/world/gen/chunk/OverworldChunkGenerator.java
++++ net/minecraft/world/gen/chunk/OverworldChunkGenerator.java
+@@ -465,6 +465,10 @@
+ 			var14 -= 20;
+ 		}
+ 
++		if(var6 == Biome.TALL_FOREST) {
++			var14 += var13 + 6;
++		}
++
+ 		int var17;
+ 		for(var15 = 0; var15 < var14; ++var15) {
+ 			var16 = var4 + this.random.nextInt(16) + 8;
+@@ -518,6 +522,10 @@
+ 		}
+ 
+ 		if(var6 == Biome.PLAINS) {
++			var28 = 10;
++		}
++
++		if(var6 == Biome.TALL_FOREST) {
+ 			var28 = 10;
+ 		}
+ 
+--- /dev/null
++++ net/minecraft/world/gen/feature/TallBigOakTreeFeature.java
+@@ -1,0 +1,75 @@
++package net.minecraft.world.gen.feature;
++
++import java.util.Random;
++import net.minecraft.block.Block;
++import net.minecraft.world.World;
++
++public class TallBigOakTreeFeature extends Feature {
++	@Override
++	public boolean place(World world, Random random, int x, int y, int z) {
++		int height = random.nextInt(5) + 10;
++		if(y < 1 || y + height + 1 > 128) return false;
++		// check clearance around tree
++		for(int yi = y; yi <= y + 1 + height; ++yi) {
++			byte radius = 0;
++
++			if(yi == y + height / 2) radius = 1;
++
++			if(yi >= y + height - 1) radius = 2;
++
++			for(int xi = x - radius; xi <= x + radius; ++xi) {
++				for(int zi = z - radius; zi <= z + radius; ++zi) {
++					if(yi < 0 || yi > 128) return false;
++
++					int id = world.getBlock(xi, yi, zi);
++					if(id != 0 && id != Block.LEAVES.id) return false;
++				}
++			}
++		}
++
++		// check for valid ground
++		int ground = world.getBlock(x, y - 1, z);
++		if(ground != Block.GRASS.id && ground != Block.DIRT.id) return false;
++		world.setBlock(x, y - 1, z, Block.DIRT.id);
++
++		// canopy
++		int yi = y + height / 2;
++		for(int zi = z - 1; zi <= z + 1; ++zi) {
++			if(!Block.IS_SOLID_RENDER[world.getBlock(x, yi, zi)]) {
++				world.setBlockWithMetadataQuietly(x, yi, zi, Block.LEAVES.id, 0);
++			}
++		}
++		for(int xi = x - 1; xi <= x + 1; ++xi) {
++			if(!Block.IS_SOLID_RENDER[world.getBlock(xi, yi, z)]) {
++				world.setBlockWithMetadataQuietly(xi, yi, z, Block.LEAVES.id, 0);
++			}
++		}
++
++		for(yi = y - 3 + height; yi <= y + height; ++yi) {
++			int var10 = yi - (y + height);
++			int var11 = 1 - var10 / 2;
++
++			for(int xi = x - var11; xi <= x + var11; ++xi) {
++				int var13 = xi - x;
++
++				for(int zi = z - var11; zi <= z + var11; ++zi) {
++					int var15 = zi - z;
++					if((Math.abs(var13) != var11 || Math.abs(var15) != var11 || random.nextInt(2) != 0 && var10 != 0) && !Block.IS_SOLID_RENDER[world.getBlock(xi, yi, zi)]) {
++						world.setBlockWithMetadataQuietly(xi, yi, zi, Block.LEAVES.id, 0);
++					}
++				}
++			}
++		}
++
++
++		// trunk
++		for(int i = 0; i < height; ++i) {
++			int id = world.getBlock(x, y + i, z);
++			if(id == 0 || id == Block.LEAVES.id) {
++				world.setBlockWithMetadataQuietly(x, y + i, z, Block.LOG.id, 0);
++			}
++		}
++
++		return true;
++	}
++}

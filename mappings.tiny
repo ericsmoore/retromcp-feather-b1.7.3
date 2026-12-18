@@ -312,7 +312,7 @@ c	net/minecraft/unmapped/C_02333628	pc	jj	net/minecraft/block/RailBlock
 		p	1				id
 		p	2				sprite
 		p	3				alwaysStraight
-	m	()Z	m_40230249	h	e	isAlwaysStraight
+	m	()Z	m_40230249	i	f	isAlwaysStraight
 	m	(Lnet/minecraft/unmapped/C_64041439;IIIIZI)Z	m_81568232	a	a	isPoweredByConnectedRails
 		p	1				world
 		p	2				x
@@ -1405,6 +1405,7 @@ c	net/minecraft/unmapped/C_13860305	fz	eb	net/minecraft/entity/vehicle/BoatEntit
 		p	6				z
 c	net/minecraft/unmapped/C_13986175	qm		net/minecraft/client/entity/particle/BlockParticle
 	f	Lnet/minecraft/unmapped/C_81592558;	f_59795121	a		block
+	f	I	f_69553659	o		face
 	m	(III)Lnet/minecraft/unmapped/C_13986175;	m_45174978	a		init
 		p	1				dx
 		p	2				dy
@@ -2033,6 +2034,8 @@ c	net/minecraft/unmapped/C_22460678	yk	pq	net/minecraft/block/entity/SignBlockEn
 	f	I	f_23440166	b	b	currentRow
 	f	Z	f_74219097	c	c	editable
 	m	()Z	m_94530570		a	isEditable
+	m	(Z)V	m_51288546		a	setEditable
+		p	1				editable
 c	net/minecraft/unmapped/C_22481487	qt		net/minecraft/client/gui/screen/ConfirmScreen
 	f	Lnet/minecraft/unmapped/C_85740840;	f_33499320	a		listener
 	f	Ljava/lang/String;	f_75516734	i		title
@@ -3722,7 +3725,7 @@ c	net/minecraft/unmapped/C_42232651	sn	lq	net/minecraft/entity/Entity
 	m	(FF)V	m_35311407	c	c	setRotation
 		p	1				yaw
 		p	2				pitch
-	m	(DDD)V	m_70517412	d	a	setPosition
+	m	(DDD)V	m_70517412	e	c	setPosition
 		p	1				x
 		p	3				y
 		p	5				z
@@ -3734,11 +3737,11 @@ c	net/minecraft/unmapped/C_42232651	sn	lq	net/minecraft/entity/Entity
 	m	()V	m_13230383	U	R	baseTick
 	m	()V	m_89866815	ae	ab	takeLavaDamage
 	m	()V	m_71461017	ab	Y	voidTick
-	m	(DDD)Z	m_96655813	e	b	canMove
+	m	(DDD)Z	m_96655813	f	d	canMove
 		p	1				dx
 		p	3				dy
 		p	5				dz
-	m	(DDD)V	m_15512507	b	c	move
+	m	(DDD)V	m_15512507	b	a	move
 		p	1				dx
 		p	3				dy
 		p	5				dz
@@ -3779,11 +3782,11 @@ c	net/minecraft/unmapped/C_42232651	sn	lq	net/minecraft/entity/Entity
 		p	8				pitch
 	m	(Lnet/minecraft/unmapped/C_42232651;)F	m_22973163	f	f	distanceTo
 		p	1				entity
-	m	(DDD)D	m_84092620	f	d	squaredDistanceTo
+	m	(DDD)D	m_84092620	g	e	squaredDistanceTo
 		p	1				x
 		p	3				y
 		p	5				z
-	m	(DDD)D	m_65039111	g	e	distanceTo
+	m	(DDD)D	m_65039111	h	f	distanceTo
 		p	1				x
 		p	3				y
 		p	5				z
@@ -3793,7 +3796,7 @@ c	net/minecraft/unmapped/C_42232651	sn	lq	net/minecraft/entity/Entity
 		p	1				player
 	m	(Lnet/minecraft/unmapped/C_42232651;)V	m_43697435	h	h	push
 		p	1				entity
-	m	(DDD)V	m_35111817	h	f	addVelocity
+	m	(DDD)V	m_35111817	d	b	addVelocity
 		p	1				dx
 		p	3				dy
 		p	5				dz
@@ -5833,6 +5836,8 @@ c	net/minecraft/unmapped/C_64041439	fd	dj	net/minecraft/world/World
 		p	6				data
 	m	(Ljava/util/Collection;)V	m_81670256	a	a	loadBlockEntities
 		p	1				blockEntities
+	m	(J)V	m_70162670		b	changeTime
+		p	1				time
 c	net/minecraft/unmapped/C_64070979	am	ab	net/minecraft/world/gen/noise/ImprovedNoise
 	f	[I	f_53655487	d	d	permutations
 		c	A randomly generated permutation table used to determine\nthe gradient vector for each grid intersection.
@@ -11436,11 +11441,12 @@ c	net/minecraft/unmapped/C_96459994	iy		net/minecraft/client/render/MapRenderer
 c	net/minecraft/unmapped/C_17309128	bl	as	net/minecraft/item/ShearsItem
 c	net/minecraft/unmapped/C_21729986	jq	gi	net/minecraft/block/PistonBaseBlock
 	f	Z	f_56804832	a	a	sticky
+	f	Z	f_54722797	b	b	deaf
 	m	(IIZ)V	<init>			<init>
 		p	1				id
 		p	2				sprite
 		p	3				sticky
-	m	()I	m_60699246	h		getTopSprite
+	m	()I	m_60699246	i		getTopSprite
 	m	(Lnet/minecraft/unmapped/C_64041439;III)V	m_62997499	h	g	checkExtended
 		p	1				world
 		p	2				x
@@ -11462,12 +11468,6 @@ c	net/minecraft/unmapped/C_21729986	jq	gi	net/minecraft/block/PistonBaseBlock
 		p	2				y
 		p	3				z
 		p	4				player
-	m	(ILnet/minecraft/unmapped/C_64041439;III)Z	m_13186282	a	a	canMoveBlock
-		p	0				block
-		p	1				world
-		p	2				x
-		p	3				y
-		p	4				z
 	m	(Lnet/minecraft/unmapped/C_64041439;IIII)Z	m_79531966	h	h	canExtend
 		p	0				world
 		p	1				x
@@ -11480,6 +11480,13 @@ c	net/minecraft/unmapped/C_21729986	jq	gi	net/minecraft/block/PistonBaseBlock
 		p	3				y
 		p	4				z
 		p	5				dir
+	m	(ILnet/minecraft/unmapped/C_64041439;IIIZ)Z	m_13186282	a	a	canMoveBlock
+		p	0				block
+		p	1				world
+		p	2				x
+		p	3				y
+		p	4				z
+		p	5				allowBreaking
 c	net/minecraft/unmapped/C_30642684	hy		net/minecraft/client/render/block/entity/MovingBlockRenderer
 	f	Lnet/minecraft/unmapped/C_03670941;	f_19126872	b		blockRenderer
 	m	(Lnet/minecraft/unmapped/C_98403025;DDDF)V	m_47101422	a		render

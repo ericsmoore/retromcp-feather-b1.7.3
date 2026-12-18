@@ -11,7 +11,7 @@ Make sure to set the side in RetroMCP to client.
   v1.2 project using Minecraft version b1.7.3
 - copy `client.patch`, `exceptions.exc`, and `mappings.tiny`
   into `conf/` (replace existing)
-- decompile (client only)! now it's Yourcraft!
+- decompile! now it's Yourcraft!
 
 
 My idea to use Feather came from the [Authentic Adventure](https://github.com/BlueStaggo/AuthenticAdventure/)
